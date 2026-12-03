@@ -665,7 +665,7 @@
     var calCode = calendarCode(g.text);
     if(calCode) promoCode.textContent = hasMeta ? calCode : "";
     else if(g.promo && hasMeta) promoCode.textContent = g.promo;
-    else promoCode.textContent = hasMeta ? (isMoneyBonus || hasPrice ? "БОНУС" : "ПОДАРОК") : "";
+    else promoCode.textContent = hasMeta ? (isMoneyBonus || hasPrice ? "БОНУС" : ("ПОДАРОК " + day)) : "";
     // описание «что это за подарок» (ⓘ) — видно у всех подарков
     var hasInfo = !!(g.info) || !!(g.text);
     infoToggle.hidden = !hasInfo;
