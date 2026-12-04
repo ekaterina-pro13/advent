@@ -314,11 +314,10 @@
     <div class="reviews">
       <div class="rev-head">
         <div class="rev-title">Отзывы</div>
-        <p class="rev-lead">Рада приветствовать тебя здесь, в пространстве волшебного адвент-календаря «Душевной зимы»! Ты здесь можешь оставить несколько слов — поделиться эмоциями, что откликнулось, чем стал ценен этот календарь и какую пользу принёс, как украсил и скрасил твой день ✨</p>
       </div>
       <div class="rev-list" id="reviewList">
       </div>
-      <a class="btn gold rev-btn" href="https://t.me/Ekt_Sp86" target="_blank" rel="noopener">⭐ Оставить отзыв</a>
+      <button class="btn gold rev-btn" id="openReviewBtn">⭐ Оставить отзыв</button>
     </div>
     <div class="countdown" id="countdown">
       <div class="cd-box cd-days">
@@ -395,6 +394,17 @@
       <button class="btn" id="nextBtn">Следующий день →</button>
     </div>
     <div class="hint-swipe">Нажимай на дверцы, чтобы открывать их.</div>
+  </div>
+</div>
+
+<div class="overlay" id="reviewOverlay" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+  <div class="card">
+    <button class="close" id="reviewClose" aria-label="Закрыть">×</button>
+    <h2 id="reviewTitle">⭐ Оставить отзыв</h2>
+    <div class="block"><p style="margin:0;font-size:15.5px;line-height:1.6">Рада приветствовать тебя здесь, в пространстве волшебного адвент-календаря «Душевной зимы»! Ты здесь можешь оставить несколько слов — поделиться эмоциями, что откликнулось, чем стал ценен этот календарь и какую пользу принёс, как украсил и скрасил твой день ✨</p></div>
+    <div class="card-foot">
+      <a class="btn gold" id="reviewWriteLink" href="https://t.me/Ekt_Sp86" target="_blank" rel="noopener">✍️ Написать отзыв</a>
+    </div>
   </div>
 </div>
 
@@ -739,6 +749,21 @@
     overlay.classList.remove("show");
     document.body.style.overflow = "";
   }
+
+  var reviewOverlay = document.getElementById("reviewOverlay");
+  var reviewBtn = document.getElementById("openReviewBtn");
+  var reviewClose = document.getElementById("reviewClose");
+  function openReview(){
+    reviewOverlay.classList.add("show");
+    document.body.style.overflow = "hidden";
+  }
+  function closeReview(){
+    reviewOverlay.classList.remove("show");
+    document.body.style.overflow = "";
+  }
+  if(reviewBtn) reviewBtn.addEventListener("click", openReview);
+  if(reviewClose) reviewClose.addEventListener("click", closeReview);
+  if(reviewOverlay) reviewOverlay.addEventListener("click", function(e){ if(e.target === reviewOverlay) closeReview(); });
 
   function step(delta){
     var cur = parseInt(overlay.dataset.day,10) || 1;
