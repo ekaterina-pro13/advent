@@ -251,10 +251,15 @@
   .claim-btn{display:block;width:100%;margin-top:14px;font-size:15px;padding:12px;
     text-align:center;text-decoration:none;box-sizing:border-box;white-space:normal;
     line-height:1.3}
+  .bonus-link{background:#fff7f0;border-color:var(--gold-deep);color:#7c2430}
   .card-foot{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
   .hint-swipe{margin-top:12px;font-size:13px;color:#8a8a96;text-align:center}
 
   footer{text-align:center;color:#d9a97f;font-size:13px;margin-top:50px}
+  .thanks{margin:26px auto 0;text-align:center;padding:22px 18px;max-width:560px;
+    border:1px solid var(--card-line);border-radius:22px;background:var(--card)}
+  .thanks p{margin:0 0 14px;color:var(--text);font-size:14.5px;line-height:1.5}
+  .thanks .btn{display:inline-block;text-decoration:none}
 
   /* confetti */
   .confetti{position:fixed;top:-30px;z-index:60;width:10px;height:16px;pointer-events:none;
@@ -318,6 +323,11 @@
   <div class="grid" id="grid" role="list"></div>
 
   <footer>Сделано с теплом ✦ Открывай по одной дверце в день — и замечай, как меняется настроение к празднику.</footer>
+
+  <div class="thanks">
+    <p>🎄 Тебе уже тепло и уютно здесь? Если хочешь — можешь поддержать Екатерину, создателя «Душевной зимы», небольшим подарком. Благодарю за внимание и верю, что праздник уже рядом! 🕊</p>
+    <a class="btn gold" href="https://t.tb.ru/pm_short/5Fh8yfk1CJB" target="_blank" rel="noopener">🫶 Поблагодарить Екатерину</a>
+  </div>
 </div>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
@@ -357,6 +367,7 @@
         <div class="info-note-hint" id="infoNoteHint" hidden>✏️ Нажми на текст — можешь печатать и удалять. Изменения сохранятся в файл.</div>
       </div>
       <a class="btn gold claim-btn" id="claimGift" href="#" hidden rel="noopener">Забрать подарок</a>
+      <a class="btn claim-btn bonus-link" id="bonusGift" href="#" hidden rel="noopener">🎁 Хочу бонус к услуге</a>
     </div>
     <div class="card-foot">
       <button class="btn" id="prevBtn">← Предыдущий день</button>
@@ -434,6 +445,7 @@
   var subOk = document.getElementById("subOk");
   var cardCanClaim = false; // можно ли забрать текущий подарок (для разблокировки после подписки)
   var claimGift = document.getElementById("claimGift");
+  var bonusGift = document.getElementById("bonusGift");
   var todayBtn = document.getElementById("todayBtn");
   var prevBtn = document.getElementById("prevBtn");
   var nextBtn = document.getElementById("nextBtn");
@@ -692,6 +704,10 @@
     }
     claimGift.setAttribute("target", "_blank");
     claimGift.setAttribute("rel", "noopener");
+    bonusGift.setAttribute("href", "https://t.me/dushevnaya_zima_bot?text=" + encodeURIComponent("БОНУС " + day));
+    bonusGift.setAttribute("target", "_blank");
+    bonusGift.setAttribute("rel", "noopener");
+    bonusGift.hidden = needsSub ? true : !hasMeta;
     overlay.dataset.day = day;
     overlay.classList.add("show");
     document.body.style.overflow = "hidden";
@@ -849,6 +865,7 @@ showNotice("Бонус " + code + " скопирован!");
     subBox.style.display = "none";
     cardGiftMeta.hidden = false;
     claimGift.hidden = !cardCanClaim;
+    if(bonusGift) bonusGift.hidden = false;
     launchConfetti();
     showNotice("Спасибо за подписку! Ваш подарок — ниже 🎁");
   });
@@ -856,6 +873,11 @@ showNotice("Бонус " + code + " скопирован!");
     launchConfetti();
     var d = parseInt(overlay.dataset.day,10) || 1;
     showNotice("Отлично! Отправь боту код «ПОДАРОК " + d + "» — подарок придёт автоматически 🎁");
+  });
+  if(bonusGift) bonusGift.addEventListener("click", function(){
+    launchConfetti();
+    var d = parseInt(overlay.dataset.day,10) || 1;
+    showNotice("Отправь боту код «БОНУС " + d + "» — он пришлёт кнопку для заявки на бонус 🎁");
   });
 
   function contactUrl(){
