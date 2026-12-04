@@ -262,6 +262,16 @@
   .thanks .btn{display:inline-block;text-decoration:none}
   .give-feedback{margin:18px auto 4px;text-align:center}
   .give-feedback .btn{display:inline-block;text-decoration:none;font-size:15px;padding:11px 22px}
+  .reviews{margin:34px auto 6px;max-width:560px}
+  .reviews .rev-head{text-align:center;margin-bottom:6px}
+  .reviews .rev-title{font-family:Georgia,serif;font-size:22px;color:var(--gold);letter-spacing:.02em}
+  .reviews .rev-lead{margin:8px auto 18px;color:var(--text);font-size:14.5px;line-height:1.55;max-width:480px}
+  .reviews .rev-list{display:flex;flex-direction:column;gap:12px}
+  .reviews .rev{background:var(--cream);color:#2a2a33;border-radius:16px;padding:16px 18px;
+    border:1px solid #e7dcc8;font-size:14.5px;line-height:1.55;position:relative}
+  .reviews .rev::before{content:"«";position:absolute;top:6px;left:12px;font-family:Georgia,serif;font-size:34px;color:var(--gold-deep);opacity:.35}
+  .reviews .rev .rname{margin-top:10px;font-size:12.5px;color:#8a7450;letter-spacing:.03em}
+  .reviews .rev-btn{display:block;width:fit-content;margin:22px auto 0;text-decoration:none}
 
   /* confetti */
   .confetti{position:fixed;top:-30px;z-index:60;width:10px;height:16px;pointer-events:none;
@@ -301,8 +311,14 @@
     <h1><span class="star">✦</span> Адвент-календарь <span class="star">✦</span> Душевной зимы</h1>
     <p class="sub">Каждый день открывай дверцу — внутри тебя ждут четыре подарка:
       вопрос для размышлений, маленькое действие, его польза и тёплый бонус для настроения.</p>
-    <div class="give-feedback">
-      <a class="btn gold" href="https://t.me/Ekt_Sp86" target="_blank" rel="noopener">⭐ Оставить отзыв</a>
+    <div class="reviews">
+      <div class="rev-head">
+        <div class="rev-title">Отзывы</div>
+        <p class="rev-lead">Рада приветствовать тебя здесь, в пространстве волшебного адвент-календаря «Душевной зимы»! Ты здесь можешь оставить несколько слов — поделиться эмоциями, что откликнулось, чем стал ценен этот календарь и какую пользу принёс, как украсил и скрасил твой день ✨</p>
+      </div>
+      <div class="rev-list" id="reviewList">
+      </div>
+      <a class="btn gold rev-btn" href="https://t.me/Ekt_Sp86" target="_blank" rel="noopener">⭐ Оставить отзыв</a>
     </div>
     <div class="countdown" id="countdown">
       <div class="cd-box cd-days">
