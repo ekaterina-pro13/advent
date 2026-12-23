@@ -739,32 +739,36 @@ const toyEls = [];
   const starEl = document.createElement('button');
   starEl.classList.add('star-toy');
   addToy(star, starEl);
-  order.forEach((toy, i) => {
+  const ts = [0.596, 0.879, 0.114, 0.794, 0.312, 0.907, 0.454, 0.709, 0.171, 0.369, 0.539, 0.681, 0.936, 0.851, 0.284, 0.397, 0.199, 0.737, 0.624, 0.341, 0.511, 0.256, 0.822, 0.143, 0.426, 0.568, 0.652, 0.766, 0.483, 0.228];
+  const slots = new Array(n).fill(null);
+  const byId = id => TOYS.find(t => t.id === id);
+  [[1, 6], [5, 18], [13, 20], [22, 29], [17, 10], [12, 11]].forEach(([s, id]) => { slots[s] = byId(id); });
+  const taken = new Set(slots.filter(Boolean).map(t => t.id));
+  const rest = TOYS.filter(t => t.id !== 1 && !taken.has(t.id));
+  const typeGroups = {};
+  rest.forEach(t => { (typeGroups[t.type] = typeGroups[t.type] || []).push(t); });
+  const fits = (s, type) => {
+    const l = slots[(s - 1 + n) % n], r = slots[(s + 1) % n];
+    return (!l || l.type !== type) && (!r || r.type !== type);
+  };
+  for(let s = 0; s < n; s++){
+    if(slots[s]) continue;
+    const types = Object.keys(typeGroups).filter(k => typeGroups[k].length && fits(s, k)).sort((a, b) => typeGroups[b].length - typeGroups[a].length);
+    const pick = types[0] || Object.keys(typeGroups).find(k => typeGroups[k].length);
+    slots[s] = typeGroups[pick].shift();
+  }
+  slots.forEach((toy, i) => {
     const el = document.createElement('button');
     addToy(toy, el);
-    toy.angle = (i * (360 / n) + (i % 2 ? 6 : 0)) * Math.PI / 180;
-    toy.t = 0.05 + (((i * 13) % n) / (n - 1)) * 0.90;
-  });
-  const greenMitten = TOYS.find(t => t.id === 11);
-  const used = new Set([greenMitten.id]);
-  const highBells = order.filter(t => t.type === 'bell' && t.t < 0.6);
-  highBells.forEach(bell => {
-    const cands = order.filter(t => t.type !== 'bell' && !used.has(t.id) && t.t > 0.62 && Math.abs(t.t - greenMitten.t) <= 0.25);
-    cands.sort((a, b) => Math.abs(a.t - greenMitten.t) - Math.abs(b.t - greenMitten.t));
-    const target = cands[0];
-    if(target){
-      const tmp = target.t;
-      target.t = bell.t;
-      bell.t = tmp;
-      used.add(target.id);
-    }
+    toy.angle = (i * 360 / n) * Math.PI / 180;
+    toy.t = ts[i];
   });
 })();
 
 function layout(){
   const W = layer.clientWidth;
   const H = layer.clientHeight;
-  const baseSize = Math.max(34, Math.min(W * 0.088, 62));
+  const baseSize = Math.max(34, Math.min(W * 0.08, 56));
   const yFrac0 = 0.155, yRange = 0.54;
   const r0 = 0.03, rRange = 0.34;
   for(const {toy, el} of toyEls){
@@ -795,7 +799,7 @@ function layout(){
     el.style.opacity = (0.13 + 0.87 * Math.pow(fl, 0.7)).toFixed(3);
     el.style.zIndex = String(1000 + Math.round(z));
     el.style.filter = `brightness(${(0.5 + 0.5 * fl).toFixed(2)})`;
-    el.style.pointerEvents = fl > 0.45 ? 'auto' : 'none';
+    el.style.pointerEvents = fl > 0.55 ? 'auto' : 'none';
   }
 }
 
