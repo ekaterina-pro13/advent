@@ -370,6 +370,23 @@
     *{animation-duration:.001s !important;transition-duration:.001s !important}
     #snow{display:none}
   }
+
+/* ==== Ёлка желаний: баннер-приглашение ==== */
+.elka-invite{margin:22px auto 0;max-width:560px}
+.elka-invite a{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:14px 20px;border-radius:18px;text-decoration:none;
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(255,228,140,.55), transparent 60%),
+    linear-gradient(160deg,#db2d33 0%,#a91a30 55%,#7a1027 100%);
+  border:2px solid #f6d06a;
+  box-shadow:0 10px 28px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .15s ease, filter .15s ease;
+}
+.elka-invite a:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.elka-invite .t{font-family:Georgia,serif;font-size:21px;font-weight:700;letter-spacing:.03em;color:#fff3d0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.elka-invite .s{font-size:13px;color:#ffe6a8}
+@media (max-width:520px){ .elka-invite .t{font-size:18px} .elka-invite .s{font-size:12px} }
 </style>
 </head>
 <body>
@@ -399,6 +416,12 @@
         <div class="cd-num" id="cdNum">—</div>
       </div>
       <div class="cd-caption">Все предложения актуальны по 31 декабря 2026 года</div>
+    </div>
+    <div class="elka-invite">
+      <a href="chudo-zima-elka.html" target="_blank" rel="noopener">
+        <span class="t">🎄 Ёлка желаний</span>
+        <span class="s">Разгадай загадку игрушки и получи своё предсказание ✨</span>
+      </a>
     </div>
     <div class="reviews">
       <button class="btn gold rev-btn" id="openReviewBtn">⭐ Оставить отзыв</button>
