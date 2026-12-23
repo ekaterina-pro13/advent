@@ -745,6 +745,20 @@ const toyEls = [];
     toy.angle = (i * (360 / n) + (i % 2 ? 6 : 0)) * Math.PI / 180;
     toy.t = 0.05 + (((i * 13) % n) / (n - 1)) * 0.90;
   });
+  const greenMitten = TOYS.find(t => t.id === 11);
+  const used = new Set([greenMitten.id]);
+  const highBells = order.filter(t => t.type === 'bell' && t.t < 0.6);
+  highBells.forEach(bell => {
+    const cands = order.filter(t => t.type !== 'bell' && !used.has(t.id) && t.t > 0.62 && Math.abs(t.t - greenMitten.t) <= 0.25);
+    cands.sort((a, b) => Math.abs(a.t - greenMitten.t) - Math.abs(b.t - greenMitten.t));
+    const target = cands[0];
+    if(target){
+      const tmp = target.t;
+      target.t = bell.t;
+      bell.t = tmp;
+      used.add(target.id);
+    }
+  });
 })();
 
 function layout(){
