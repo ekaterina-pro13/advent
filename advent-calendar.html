@@ -1137,7 +1137,7 @@ showNotice("Бонус " + code + " скопирован!");
   var music = document.getElementById("bgMusic");
   var musicBtn = document.getElementById("musicBtn");
   var musicOn = false;
-  try{ musicOn = localStorage.getItem("adventMusic") === "1"; }catch(e){}
+  var musicUserOff = false;
 
   // два трека: первый — это src, второй — из data-music2
   var tracks = [ music.getAttribute("src"), music.getAttribute("data-music2") ].filter(Boolean);
@@ -1151,31 +1151,101 @@ showNotice("Бонус " + code + " скопирован!");
     try{ localStorage.setItem("adventTrack", String(trackIndex)); }catch(e){}
   }
 
-  if(musicOn){ playMusic(true); }
+  var mCh = null;
+  try{ mCh = new BroadcastChannel("chudo_music"); }catch(e){}
 
-  musicBtn.addEventListener("click", function(){
-    // клик по кнопке переключает также и трек
-    if(tracks.length > 1 && musicOn){
-      trackIndex = (trackIndex + 1) % tracks.length;
-      music.setAttribute("src", tracks[trackIndex]);
-    }
-    playMusic(!musicOn);
-  });
-
-  function playMusic(on){
+  function setMusicUi(on){
     musicOn = !!on;
     if(musicOn){
-      music.play().catch(function(){ musicOn = false; });
       musicBtn.classList.add("playing");
       musicBtn.setAttribute("aria-label","Выключить музыку");
       musicBtn.title = "Выключить музыку";
     } else {
-      music.pause();
       musicBtn.classList.remove("playing");
       musicBtn.setAttribute("aria-label","Включить музыку");
       musicBtn.title = "Включить музыку";
     }
-    try{ localStorage.setItem("adventMusic", musicOn ? "1" : "0"); }catch(e){}
+  }
+  function announceMusic(){
+    if(mCh){ try{ mCh.postMessage({from:"calendar", t:"play"}); }catch(e){} }
+    try{ localStorage.setItem("chudo_music_from", "calendar:" + Date.now()); }catch(e){}
+  }
+  var gestureArmed = false;
+  function armMusicGesture(){
+    if(gestureArmed) return;
+    gestureArmed = true;
+    var kick = function(){
+      if(musicUserOff || !music.paused) return;
+      var pr = music.play();
+      if(pr && pr.then){ pr.then(function(){ setMusicUi(true); }).catch(function(){}); }
+    };
+    ["pointerdown","touchstart","keydown"].forEach(function(ev){ document.addEventListener(ev, kick, {passive:true}); });
+  }
+  function startMusic(){
+    if(musicUserOff) return;
+    if(!music.paused){ setMusicUi(true); return; }
+    setMusicUi(true);
+    var pr = music.play();
+    if(pr && pr.catch){
+      pr.catch(function(){
+        setMusicUi(false);
+        armMusicGesture();
+      });
+    }
+  }
+  function stopMusicByOther(){
+    if(!music.paused){ music.pause(); }
+    setMusicUi(false);
+  }
+  if(mCh){
+    mCh.onmessage = function(ev){
+      var d = ev.data || {};
+      if(d.t === "play" && d.from && d.from !== "calendar"){ stopMusicByOther(); }
+    };
+  }
+  window.addEventListener("storage", function(ev){
+    if(ev.key === "chudo_music_from" && ev.newValue && String(ev.newValue).indexOf("calendar:") !== 0){
+      stopMusicByOther();
+    }
+  });
+  music.addEventListener("play", function(){ announceMusic(); setMusicUi(true); });
+  music.addEventListener("pause", function(){ setMusicUi(false); });
+
+  musicBtn.addEventListener("click", function(e){
+    e.stopPropagation();
+    if(!music.paused || musicOn){
+      // пользователь сам выключил музыку
+      musicUserOff = true;
+      music.pause();
+      setMusicUi(false);
+      // меняем трек, чтобы в следующий раз зазвучала другая мелодия
+      if(tracks.length > 1){
+        trackIndex = (trackIndex + 1) % tracks.length;
+        music.setAttribute("src", tracks[trackIndex]);
+        try{ localStorage.setItem("adventTrack", String(trackIndex)); }catch(e){}
+      }
+      try{ localStorage.setItem("adventMusic", "0"); }catch(e){}
+    } else {
+      musicUserOff = false;
+      try{ localStorage.setItem("adventMusic", "1"); }catch(e){}
+      startMusic();
+    }
+  });
+
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "visible" && !musicUserOff){ startMusic(); }
+  });
+
+  // при входе — всегда пытаемся включить музыку автоматически
+  startMusic();
+
+  // переход на ёлку: выключаем музыку календаря, чтобы она не наложилась на ёлкину
+  var inviteLink = document.querySelector(".elka-invite a");
+  if(inviteLink){
+    inviteLink.addEventListener("click", function(){
+      try{ music.pause(); }catch(e){}
+      setMusicUi(false);
+    });
   }
 
   renderGrid();
