@@ -155,7 +155,7 @@ body{
 
 .modal{
   position:fixed; inset:0; z-index:90000; display:flex; align-items:center; justify-content:center;
-  padding:16px; background:rgba(3,8,20,.72); backdrop-filter:blur(5px);
+  padding:16px; background:rgba(52,6,16,.62); backdrop-filter:blur(6px) saturate(1.1);
   animation:fadeIn .2s ease;
 }
 .modal[hidden]{display:none}
@@ -163,23 +163,31 @@ body{
 .card{
   position:relative; width:min(430px, 100%); max-height:92vh; overflow:auto;
   background:
-    radial-gradient(120% 80% at 50% 0%, rgba(243,201,107,.14), transparent 55%),
-    linear-gradient(170deg, #13294f 0%, #0b1c3a 60%, #081530 100%);
-  border:1px solid rgba(243,201,107,.38); border-radius:22px;
+    radial-gradient(120% 72% at 50% -6%, rgba(255,228,140,.6), transparent 62%),
+    radial-gradient(70% 42% at 100% 0%, rgba(255,170,80,.42), transparent 66%),
+    radial-gradient(62% 46% at 0% 100%, rgba(120,225,150,.24), transparent 70%),
+    linear-gradient(165deg, #db2d33 0%, #b0172f 46%, #740d27 100%);
+  border:2px solid #f6d06a; border-radius:24px;
   padding:26px 24px 22px; text-align:center;
-  box-shadow:0 24px 70px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.08);
+  box-shadow:0 26px 70px rgba(0,0,0,.6), 0 0 0 5px rgba(255,214,120,.16), 0 0 46px rgba(255,170,70,.38), inset 0 0 0 1px rgba(255,238,190,.35), inset 0 1px 0 rgba(255,255,255,.3);
   animation:pop .25s cubic-bezier(.2,.9,.3,1.2);
 }
+.card::before{
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:22px;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27150%27%20height%3D%27150%27%20viewBox%3D%270%200%20150%20150%27%3E%0A%3Cg%20fill%3D%27none%27%20stroke%3D%27%23ffe4a8%27%20stroke-width%3D%271.4%27%20stroke-linecap%3D%27round%27%3E%0A%3Cg%20transform%3D%27translate%2838%2C38%29%27%3E%3Cpath%20d%3D%27M0-17V17M-14.7-8.5L14.7%208.5M-14.7%208.5L14.7-8.5%27%2F%3E%3Cpath%20d%3D%27M-4.5-12L0-7.5L4.5-12M-4.5%2012L0%207.5L4.5%2012M-12-4.5L-7.5%200L-12%204.5M12-4.5L7.5%200L12%204.5%27%2F%3E%3C%2Fg%3E%0A%3Cg%20transform%3D%27translate%28112%2C112%29%27%3E%3Cpath%20d%3D%27M0-17V17M-14.7-8.5L14.7%208.5M-14.7%208.5L14.7-8.5%27%2F%3E%3Cpath%20d%3D%27M-4.5-12L0-7.5L4.5-12M-4.5%2012L0%207.5L4.5%2012M-12-4.5L-7.5%200L-12%204.5M12-4.5L7.5%200L12%204.5%27%2F%3E%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3Cg%20fill%3D%27%23ffe4a8%27%3E%3Ccircle%20cx%3D%27112%27%20cy%3D%2740%27%20r%3D%271.8%27%2F%3E%3Ccircle%20cx%3D%27118%27%20cy%3D%2752%27%20r%3D%271%27%2F%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%27112%27%20r%3D%271.8%27%2F%3E%3Ccircle%20cx%3D%2748%27%20cy%3D%27122%27%20r%3D%271%27%2F%3E%3Ccircle%20cx%3D%2775%27%20cy%3D%2775%27%20r%3D%271.2%27%2F%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2775%27%20r%3D%271%27%2F%3E%3Ccircle%20cx%3D%27140%27%20cy%3D%2775%27%20r%3D%271%27%2F%3E%3Ccircle%20cx%3D%2775%27%20cy%3D%278%27%20r%3D%271%27%2F%3E%3Ccircle%20cx%3D%2775%27%20cy%3D%27140%27%20r%3D%271%27%2F%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E");
+  background-size:150px 150px; opacity:.38;
+}
+.card > *{position:relative; z-index:1}
 @keyframes pop{from{transform:scale(.92); opacity:0} to{transform:scale(1); opacity:1}}
 .card-close{
   position:absolute; right:12px; top:10px; width:32px; height:32px; border-radius:50%;
-  border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.06); color:var(--cream);
+  border:1px solid rgba(255,236,190,.55); background:rgba(255,255,255,.14); color:#fff3d6;
   font-size:18px; line-height:1; cursor:pointer;
 }
-.card-close:hover{background:rgba(255,255,255,.14)}
+.card-close:hover{background:rgba(255,255,255,.26)}
 .card-toy{width:84px; height:84px; margin:0 auto 8px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
 .card-toy svg{width:100%; height:100%; overflow:visible}
-.card-kicker{font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:rgba(243,201,107,.85)}
+.card-kicker{font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:#ffe6a8; text-shadow:0 1px 2px rgba(70,8,14,.5)}
 .riddle{
   font-family:Georgia,"Times New Roman",serif; font-size:19px; line-height:1.5; color:#fff7e6;
   margin:14px 0 18px; min-height:56px;
@@ -187,10 +195,11 @@ body{
 .answer-row{display:flex; gap:8px}
 .answer-row input{
   flex:1; min-width:0; padding:12px 14px; border-radius:12px; font-size:16px; color:#fff;
-  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); outline:none;
+  background:rgba(255,255,255,.16); border:1px solid rgba(255,236,190,.55); outline:none;
   transition:border-color .2s, box-shadow .2s;
 }
-.answer-row input:focus{border-color:var(--gold); box-shadow:0 0 0 3px rgba(243,201,107,.18)}
+.answer-row input::placeholder{color:rgba(255,246,230,.72)}
+.answer-row input:focus{border-color:#fff0bd; box-shadow:0 0 0 3px rgba(255,224,140,.28)}
 .answer-row button, #toTree{
   padding:12px 18px; border-radius:12px; border:0; cursor:pointer; font-size:15px; font-weight:700;
   color:#2b1d05; background:linear-gradient(180deg, #ffe09a 0%, #e0ad46 100%);
@@ -201,32 +210,37 @@ body{
 .answer-row button:active, #toTree:active{transform:translateY(1px)}
 .hint-row{display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; min-height:22px; flex-wrap:wrap}
 .hint-row button{
-  border:1px solid rgba(243,201,107,.35); background:transparent; color:var(--gold);
+  border:1px solid rgba(255,230,170,.6); background:rgba(255,255,255,.08); color:#ffe9b0;
   font-size:12px; padding:6px 12px; border-radius:999px; cursor:pointer;
 }
-.hint-row button:hover{background:rgba(243,201,107,.1)}
-.feed{font-size:13px; color:#ffb3a6; min-height:18px}
-.feed.ok{color:#9fe3a8}
-.feed.hint{color:#ffe1a1}
+.hint-row button:hover{background:rgba(255,255,255,.18)}
+.feed{font-size:13px; color:#ffd9b0; min-height:18px}
+.feed.ok{color:#c9f8b4}
+.feed.hint{color:#fff0b8}
 .card.shake{animation:shake .35s}
 @keyframes shake{
   0%,100%{transform:translateX(0)}
   20%{transform:translateX(-8px)} 40%{transform:translateX(7px)}
   60%{transform:translateX(-5px)} 80%{transform:translateX(3px)}
 }
-.gift{margin-top:6px; padding-top:14px; border-top:1px dashed rgba(243,201,107,.3)}
-.gift-kicker{font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--gold)}
+.gift{margin-top:6px; padding-top:14px; border-top:1px dashed rgba(255,230,170,.5)}
+.gift-kicker{font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:#ffe6a8}
 .gift-code{
-  font-family:Georgia,"Times New Roman",serif; font-size:30px; letter-spacing:.05em; color:#fff3d0;
-  margin:8px 0 6px; text-shadow:0 0 22px rgba(243,201,107,.55);
+  display:inline-block; padding:10px 22px; margin:10px 0 10px;
+  font-family:Georgia,"Times New Roman",serif; font-size:28px; font-weight:700; letter-spacing:.06em;
+  color:#6d1020;
+  background:linear-gradient(180deg, #fff3c4 0%, #f6c95c 45%, #e0a437 100%);
+  border:2px solid #fff0bd; border-radius:14px;
+  box-shadow:0 8px 22px rgba(60,5,12,.45), inset 0 1px 0 rgba(255,255,255,.7);
+  text-shadow:0 1px 0 rgba(255,255,255,.5);
 }
-.gift-note{font-size:13px; line-height:1.5; color:rgba(247,239,220,.8); margin:0 0 14px}
-.gift-note b{color:var(--gold)}
+.gift-note{font-size:13px; line-height:1.5; color:rgba(255,247,232,.92); margin:0 0 14px}
+.gift-note b{color:#ffe08a}
 #toTree{padding:11px 26px}
 
 .toast{
   position:fixed; left:50%; bottom:64px; transform:translate(-50%, 20px); z-index:95000;
-  background:rgba(12,28,58,.95); border:1px solid rgba(243,201,107,.45); color:#fff3d9;
+  background:rgba(96,12,28,.95); border:1px solid rgba(255,214,120,.55); color:#fff3d9;
   padding:11px 18px; border-radius:14px; font-size:14px; opacity:0; pointer-events:none;
   transition:opacity .25s, transform .25s; max-width:88vw; text-align:center;
   box-shadow:0 12px 30px rgba(0,0,0,.5);
@@ -307,7 +321,7 @@ body{
     <div class="gift" id="giftBox" hidden>
       <div class="gift-kicker">🎁 Подарок</div>
       <div class="gift-code" id="giftCode">ПОДАРОК 1</div>
-      <p class="gift-note">Напиши это кодовое слово боту <b>«Чудо зима»</b> (@dushevnaya_zima_bot) — и он пришлёт твой подарок.</p>
+      <p class="gift-note">Это кодовое слово. Отправь его боту <b>«Чудо зима»</b> (@dushevnaya_zima_bot) в Telegram — и он пришлёт твой подарок.</p>
       <button id="toTree">Вернуться к ёлке</button>
     </div>
   </div>
