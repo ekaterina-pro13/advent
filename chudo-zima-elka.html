@@ -715,6 +715,8 @@ function toySVG(type, color, pattern, flip){
   }
 }
 
+const DEMO_ALL = /[?&](demo|test)=1\b/.test(location.search);
+
 const state = {
   opened: new Set(),
   lastDate: null,
@@ -922,13 +924,15 @@ function updateCounter(){ openedCount.textContent = state.opened.size; }
 function openToy(toy){
   if(state.modalOpen) return;
   const today = todayStr();
-  if(toy && state.opened.has(toy.id) && state.lastDate === today){
-    showGift(toy);
-    return;
-  }
-  if(state.lastDate === today){
-    toast('Сегодняшнюю игрушку ты уже открыла ❄️ Возвращайся завтра!');
-    return;
+  if(!DEMO_ALL){
+    if(toy && state.opened.has(toy.id) && state.lastDate === today){
+      showGift(toy);
+      return;
+    }
+    if(state.lastDate === today){
+      toast('Сегодняшнюю игрушку ты уже открыла ❄️ Возвращайся завтра!');
+      return;
+    }
   }
   state.current = toy;
   state.attempts = 0;
@@ -987,8 +991,10 @@ function tryAnswer(){
   const accept = [toy.answer, ...(toy.alt || [])].map(norm);
   if(accept.includes(val)){
     state.opened.add(toy.id);
-    state.lastDate = todayStr();
-    saveState();
+    if(!DEMO_ALL){
+      state.lastDate = todayStr();
+      saveState();
+    }
     updateCounter();
     const el = toyEls.find(x => x.toy.id === toy.id);
     if(el) el.el.classList.add('opened');
