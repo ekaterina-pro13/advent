@@ -79,6 +79,33 @@ body{
     linear-gradient(to bottom, rgba(5,13,31,.25) 0%, transparent 10%, transparent 86%, rgba(5,13,31,.5) 100%);
 }
 .ring{position:absolute; inset:0; z-index:3}
+.glow{position:absolute; inset:-8%; z-index:2; pointer-events:none; mix-blend-mode:screen}
+.glow .aura{
+  position:absolute; inset:0;
+  background:
+    radial-gradient(46% 50% at 50% 54%, rgba(255,208,124,.52) 0%, rgba(255,170,60,.24) 45%, transparent 76%),
+    radial-gradient(26% 30% at 50% 10%, rgba(255,232,160,.72) 0%, rgba(255,190,80,.28) 45%, transparent 78%);
+  filter:blur(10px);
+  animation:glowPulse 5.5s ease-in-out infinite;
+}
+.glow .beam{
+  position:absolute; left:50%; top:9%; width:64%; height:72%;
+  transform:translateX(-50%);
+  background:linear-gradient(to bottom, rgba(255,232,170,.48), rgba(255,205,110,.16) 50%, transparent 86%);
+  clip-path:polygon(50% 0, 100% 100%, 0 100%);
+  filter:blur(18px);
+  animation:glowPulse 5.5s ease-in-out infinite;
+}
+@keyframes glowPulse{0%,100%{opacity:.7}50%{opacity:1}}
+.sparks{position:absolute; inset:0; z-index:4; pointer-events:none}
+.spark{
+  position:absolute; color:#ffe9a8; font-family:Georgia,serif; line-height:1; opacity:0;
+  text-shadow:0 0 10px rgba(255,214,130,.95), 0 0 22px rgba(255,190,90,.7);
+  animation:twinkle 3.8s ease-in-out infinite;
+}
+@keyframes twinkle{0%,100%{opacity:0; transform:scale(.35) rotate(0deg)}50%{opacity:.95; transform:scale(1.15) rotate(30deg)}}
+.toy.star-toy svg{filter:drop-shadow(0 0 10px rgba(255,214,120,.95)) drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.toy.star-toy.opened svg{filter:drop-shadow(0 0 18px rgba(255,226,150,1)) drop-shadow(0 4px 6px rgba(0,0,0,.5))}
 
 .toy{
   position:absolute; left:0; top:0; padding:0; margin:0; border:0; background:transparent;
@@ -223,7 +250,12 @@ body{
     <div class="vignette"></div>
     <div class="tree-layer" id="treeLayer">
       <div class="tree-photo"></div>
+      <div class="glow" id="glow">
+        <div class="aura"></div>
+        <div class="beam"></div>
+      </div>
       <div class="ring" id="ring"></div>
+      <div class="sparks" id="sparks"></div>
     </div>
     <div class="snow" id="snow"></div>
     <div class="hint-bar">⟷ Потяни ёлку, чтобы повернуть · нажми на игрушку</div>
@@ -582,6 +614,7 @@ const toyEls = [];
     el.dataset.id = toy.id;
     el.setAttribute('aria-label', 'Игрушка ' + toy.id);
     el.innerHTML = toySVG(toy.type, toy.color, toy.id) + '<span class="check">✓</span>';
+    if(toy.id === 1) el.classList.add('star-toy');
     ring.appendChild(el);
     const angle = (i * (360 / n) + ((i * 37) % 19)) * Math.PI / 180;
     const t = ((i * 17) % n) / (n - 1);
@@ -599,6 +632,18 @@ function layout(){
   const yFrac0 = 0.07, yRange = 0.63;
   const r0 = 0.03, rRange = 0.34;
   for(const {toy, el} of toyEls){
+    if(toy.id === 1){
+      el.style.width = baseSize + 'px';
+      el.style.height = baseSize + 'px';
+      el.style.left = (W / 2) + 'px';
+      el.style.top = (0.06 * H) + 'px';
+      el.style.transform = 'translate(-50%,-50%) scale(1.6)';
+      el.style.opacity = '1';
+      el.style.zIndex = '9000';
+      el.style.filter = 'none';
+      el.style.pointerEvents = 'auto';
+      continue;
+    }
     const a = toy.angle + state.rot;
     const R = (r0 + rRange * toy.t) * W;
     const x = Math.sin(a) * R;
@@ -796,6 +841,23 @@ document.getElementById('resetDemo').addEventListener('click', () => {
     frag.appendChild(f);
   }
   snow.appendChild(frag);
+})();
+
+(function buildSparks(){
+  const box = document.getElementById('sparks');
+  const frag = document.createDocumentFragment();
+  for(let i = 0; i < 18; i++){
+    const s = document.createElement('span');
+    s.className = 'spark';
+    s.textContent = i % 3 === 0 ? '✦' : (i % 3 === 1 ? '✧' : '·');
+    s.style.fontSize = (9 + Math.random() * 12) + 'px';
+    s.style.left = (18 + Math.random() * 64) + '%';
+    s.style.top = (14 + Math.random() * 62) + '%';
+    s.style.animationDuration = (2.8 + Math.random() * 3) + 's';
+    s.style.animationDelay = (-Math.random() * 5) + 's';
+    frag.appendChild(s);
+  }
+  box.appendChild(frag);
 })();
 
 loadState();
