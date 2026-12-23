@@ -226,8 +226,8 @@ body{
 .gift{margin-top:6px; padding-top:14px; border-top:1px dashed rgba(255,230,170,.5)}
 .gift-kicker{font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:#ffe6a8}
 .gift-code{
-  display:inline-block; padding:10px 22px; margin:10px 0 10px;
-  font-family:Georgia,"Times New Roman",serif; font-size:28px; font-weight:700; letter-spacing:.06em;
+  display:inline-block; padding:10px 18px; margin:10px 0 10px;
+  font-family:Georgia,"Times New Roman",serif; font-size:24px; font-weight:700; letter-spacing:.04em;
   color:#6d1020; text-decoration:none; cursor:pointer;
   background:linear-gradient(180deg, #fff3c4 0%, #f6c95c 45%, #e0a437 100%);
   border:2px solid #fff0bd; border-radius:14px;
@@ -258,7 +258,7 @@ body{
   .brand-title{font-size:17px}
   .counter{font-size:11px; padding:6px 10px}
   .riddle{font-size:17px}
-  .gift-code{font-size:24px}
+  .gift-code{font-size:19px; padding:9px 14px}
   .hint-bar{font-size:10px; bottom:10px}
 }
 
@@ -326,9 +326,9 @@ body{
       <span class="feed" id="feed"></span>
     </div>
     <div class="gift" id="giftBox" hidden>
-      <div class="gift-kicker">🎁 Подарок</div>
-      <a class="gift-code" id="giftCode" href="https://t.me/dushevnaya_zima_bot" target="_blank" rel="noopener" title="Открыть бота и получить подарок">ПОДАРОК 1</a>
-      <p class="gift-note">Это твоё кодовое слово. Нажми на золотую кнопку — откроется бот <a id="giftBotLink" href="https://t.me/dushevnaya_zima_bot" target="_blank" rel="noopener"><b>«Чудо зима»</b></a> в Telegram и сам пришлёт подарок.</p>
+      <div class="gift-kicker">🔮 Твоё предсказание</div>
+      <a class="gift-code" id="giftCode" href="https://t.me/dushevnaya_zima_bot" target="_blank" rel="noopener" title="Открыть бота и получить предсказание">ПРЕДСКАЗАНИЕ 1</a>
+      <p class="gift-note">Нажми на золотую кнопку — откроется бот <a id="giftBotLink" href="https://t.me/dushevnaya_zima_bot" target="_blank" rel="noopener"><b>«Чудо зима»</b></a> в Telegram и пришлёт твоё предсказание.</p>
       <div style="margin-top:2px"><button id="toTree">Вернуться к ёлке</button></div>
     </div>
   </div>
@@ -943,8 +943,8 @@ function showGift(toy){
   answerRow.hidden = true;
   hintBtn.hidden = true;
   feed.textContent = '';
-  giftCode.textContent = 'ПОДАРОК ' + toy.id;
-  const botUrl = 'https://t.me/dushevnaya_zima_bot?start=' + toy.id;
+  giftCode.textContent = 'ПРЕДСКАЗАНИЕ ' + toy.id;
+  const botUrl = 'https://t.me/dushevnaya_zima_bot?start=el' + toy.id;
   giftCode.href = botUrl;
   const giftBotLink = document.getElementById('giftBotLink');
   if(giftBotLink) giftBotLink.href = botUrl;
