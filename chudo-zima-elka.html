@@ -346,7 +346,7 @@ const TOY_STYLE = {
  8:{type:'ball', color:'#2f9e6e'},
  9:{type:'mitten', color:'#c8362f'},
  10:{type:'cheburashka'},
- 11:{type:'snowflake', color:'#bfe3ff'},
+ 11:{type:'mitten', color:'#2f9e6e'},
  12:{type:'ball', color:'#e0ad46'},
  13:{type:'clock', color:'#c8362f', variant:1},
  14:{type:'snegir', flip:true},
@@ -355,7 +355,7 @@ const TOY_STYLE = {
  17:{type:'mitten', color:'#5aa7e8'},
  18:{type:'bell', color:'#e0ad46', flip:true},
  19:{type:'ball', color:'#e86a92'},
- 20:{type:'snowflake', color:'#e3f1ff'},
+ 20:{type:'bell', color:'#e0ad46'},
  21:{type:'cone', color:'#8a5a34'},
  22:{type:'clock', color:'#a8703c', variant:2},
  23:{type:'chipollino'},
@@ -748,7 +748,7 @@ function layout(){
   const W = layer.clientWidth;
   const H = layer.clientHeight;
   const baseSize = Math.max(34, Math.min(W * 0.088, 62));
-  const yFrac0 = 0.07, yRange = 0.63;
+  const yFrac0 = 0.155, yRange = 0.54;
   const r0 = 0.03, rRange = 0.34;
   for(const {toy, el} of toyEls){
     if(toy.id === 1){
