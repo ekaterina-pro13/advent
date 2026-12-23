@@ -118,6 +118,9 @@ body{
 .toy.opened svg{filter:drop-shadow(0 0 14px rgba(255,214,120,.9)) drop-shadow(0 3px 5px rgba(0,0,0,.5))}
 .toy img.toy-img{display:block; width:100%; height:100%; object-fit:contain; pointer-events:none; filter:drop-shadow(0 3px 6px rgba(0,0,0,.55)); transform:scale(1.62); transform-origin:50% 58%}
 .toy img.toy-img.flip{transform:scale(-1.62, 1.62)}
+.toy img.toy-img-bell{transform:scale(1.02)}
+.toy img.toy-img-bell.flip{transform:scale(-1.02, 1.02)}
+.card-toy img.toy-img-bell{transform:scale(1.05)}
 .toy:hover img.toy-img{filter:drop-shadow(0 0 12px rgba(255,222,150,.95)) drop-shadow(0 3px 6px rgba(0,0,0,.55))}
 .toy.opened img.toy-img{filter:drop-shadow(0 0 14px rgba(255,214,120,.9)) drop-shadow(0 3px 6px rgba(0,0,0,.5))}
 .card-toy img{width:100%; height:100%; object-fit:contain; transform:scale(1.45); transform-origin:50% 58%}
@@ -339,7 +342,7 @@ const IMGS = {
 const TOY_STYLE = {
  2:{type:'ball', color:'#c8362f'},
  3:{type:'snegir'},
- 4:{type:'clock', color:'#e9c15a', variant:0},
+ 4:{type:'gift', color:'#c8362f'},
  5:{type:'ball', color:'#5aa7e8'},
  6:{type:'bell', color:'#e0ad46'},
  7:{type:'gingerbread'},
@@ -348,7 +351,7 @@ const TOY_STYLE = {
  10:{type:'cheburashka'},
  11:{type:'mitten', color:'#2f9e6e'},
  12:{type:'ball', color:'#e0ad46'},
- 13:{type:'clock', color:'#c8362f', variant:1},
+ 13:{type:'mitten', color:'#ef8a2b'},
  14:{type:'snegir', flip:true},
  15:{type:'ball', color:'#9b59b6'},
  16:{type:'buratino'},
@@ -388,7 +391,7 @@ function starPts(cx, cy, R, r, n){
   return pts.join(' ');
 }
 function toySVG(type, color, pattern, flip){
-  if(IMGS[type]) return `<img class="toy-img${flip ? ' flip' : ''}" src="${IMGS[type]}" alt="">`;
+  if(IMGS[type]) return `<img class="toy-img toy-img-${type}${flip ? ' flip' : ''}" src="${IMGS[type]}" alt="">`;
   const u = 't' + (++uid);
   const L = shade(color, 0.55), LL = shade(color, 0.8), D = shade(color, -0.55), DD = shade(color, -0.75);
   const pat = (Number(pattern) || 0) % 3;
