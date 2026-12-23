@@ -717,6 +717,8 @@ function toySVG(type, color, pattern, flip){
 }
 
 const DEMO_ALL = /[?&](demo|test)=1\b/.test(location.search);
+const ELKA_START_MS = new Date('2026-12-24T08:08:00+03:00').getTime();
+function elkaNotStarted(){ return !DEMO_ALL && Date.now() < ELKA_START_MS; }
 
 const state = {
   opened: new Set(),
@@ -924,6 +926,10 @@ function updateCounter(){ openedCount.textContent = state.opened.size; }
 
 function openToy(toy){
   if(state.modalOpen) return;
+  if(elkaNotStarted()){
+    toast('Ёлка откроется 24 декабря в 8:08 ⏰ Возвращайся!');
+    return;
+  }
   const today = todayStr();
   if(!DEMO_ALL){
     if(toy && state.opened.has(toy.id) && state.lastDate === today){
