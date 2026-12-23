@@ -228,28 +228,20 @@ body{
 .gift-code{
   display:inline-block; padding:10px 22px; margin:10px 0 10px;
   font-family:Georgia,"Times New Roman",serif; font-size:28px; font-weight:700; letter-spacing:.06em;
-  color:#6d1020;
+  color:#6d1020; text-decoration:none; cursor:pointer;
   background:linear-gradient(180deg, #fff3c4 0%, #f6c95c 45%, #e0a437 100%);
   border:2px solid #fff0bd; border-radius:14px;
   box-shadow:0 8px 22px rgba(60,5,12,.45), inset 0 1px 0 rgba(255,255,255,.7);
   text-shadow:0 1px 0 rgba(255,255,255,.5);
+  transition:transform .12s, filter .12s;
 }
+.gift-code::after{content:" →"; font-size:.8em; opacity:.8}
+.gift-code:hover{filter:brightness(1.06)}
+.gift-code:active{transform:translateY(1px)}
 .gift-note{font-size:13px; line-height:1.5; color:rgba(255,247,232,.92); margin:0 0 14px}
 .gift-note b{color:#ffe08a}
 .gift-note a{color:#ffe08a; font-weight:700; text-decoration:underline; text-decoration-color:rgba(255,224,138,.55); text-underline-offset:3px}
 .gift-note a:hover{color:#fff3c4; text-decoration-color:#fff3c4}
-.bot-link{
-  display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  margin:0 0 12px; padding:12px 22px; border-radius:14px;
-  font-size:15px; font-weight:800; letter-spacing:.02em; text-decoration:none;
-  color:#5c0f1e;
-  background:linear-gradient(180deg, #fff3c4 0%, #f6c95c 48%, #e0a437 100%);
-  border:2px solid #fff0bd;
-  box-shadow:0 8px 22px rgba(60,5,12,.4), inset 0 1px 0 rgba(255,255,255,.7);
-  transition:transform .12s, filter .12s;
-}
-.bot-link:hover{filter:brightness(1.06)}
-.bot-link:active{transform:translateY(1px)}
 #toTree{padding:10px 22px; color:#fff3d6; background:rgba(255,255,255,.12); border:1px solid rgba(255,236,190,.6); box-shadow:none}
 #toTree:hover{background:rgba(255,255,255,.2); filter:none}
 
@@ -335,9 +327,8 @@ body{
     </div>
     <div class="gift" id="giftBox" hidden>
       <div class="gift-kicker">🎁 Подарок</div>
-      <div class="gift-code" id="giftCode">ПОДАРОК 1</div>
-      <p class="gift-note">Это кодовое слово. Нажми кнопку — откроется бот <a id="giftBotLink" href="https://t.me/dushevnaya_zima_bot" target="_blank" rel="noopener"><b>«Чудо зима»</b></a> в Telegram и сам пришлёт твой подарок.</p>
-      <a class="bot-link" id="botLink" href="https://t.me/dushevnaya_zima_bot" target="_blank" rel="noopener">Открыть бота в Telegram</a>
+      <a class="gift-code" id="giftCode" href="https://t.me/dushevnaya_zima_bot" target="_blank" rel="noopener" title="Открыть бота и получить подарок">ПОДАРОК 1</a>
+      <p class="gift-note">Это твоё кодовое слово. Нажми на золотую кнопку — откроется бот <a id="giftBotLink" href="https://t.me/dushevnaya_zima_bot" target="_blank" rel="noopener"><b>«Чудо зима»</b></a> в Telegram и сам пришлёт подарок.</p>
       <div style="margin-top:2px"><button id="toTree">Вернуться к ёлке</button></div>
     </div>
   </div>
@@ -954,9 +945,8 @@ function showGift(toy){
   feed.textContent = '';
   giftCode.textContent = 'ПОДАРОК ' + toy.id;
   const botUrl = 'https://t.me/dushevnaya_zima_bot?start=' + toy.id;
-  const botLink = document.getElementById('botLink');
+  giftCode.href = botUrl;
   const giftBotLink = document.getElementById('giftBotLink');
-  if(botLink) botLink.href = botUrl;
   if(giftBotLink) giftBotLink.href = botUrl;
   giftBox.hidden = false;
   modal.hidden = false;
