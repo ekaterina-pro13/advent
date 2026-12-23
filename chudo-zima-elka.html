@@ -236,7 +236,22 @@ body{
 }
 .gift-note{font-size:13px; line-height:1.5; color:rgba(255,247,232,.92); margin:0 0 14px}
 .gift-note b{color:#ffe08a}
-#toTree{padding:11px 26px}
+.gift-note a{color:#ffe08a; font-weight:700; text-decoration:underline; text-decoration-color:rgba(255,224,138,.55); text-underline-offset:3px}
+.gift-note a:hover{color:#fff3c4; text-decoration-color:#fff3c4}
+.bot-link{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  margin:0 0 12px; padding:12px 22px; border-radius:14px;
+  font-size:15px; font-weight:800; letter-spacing:.02em; text-decoration:none;
+  color:#5c0f1e;
+  background:linear-gradient(180deg, #fff3c4 0%, #f6c95c 48%, #e0a437 100%);
+  border:2px solid #fff0bd;
+  box-shadow:0 8px 22px rgba(60,5,12,.4), inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .12s, filter .12s;
+}
+.bot-link:hover{filter:brightness(1.06)}
+.bot-link:active{transform:translateY(1px)}
+#toTree{padding:10px 22px; color:#fff3d6; background:rgba(255,255,255,.12); border:1px solid rgba(255,236,190,.6); box-shadow:none}
+#toTree:hover{background:rgba(255,255,255,.2); filter:none}
 
 .toast{
   position:fixed; left:50%; bottom:64px; transform:translate(-50%, 20px); z-index:95000;
@@ -321,8 +336,9 @@ body{
     <div class="gift" id="giftBox" hidden>
       <div class="gift-kicker">🎁 Подарок</div>
       <div class="gift-code" id="giftCode">ПОДАРОК 1</div>
-      <p class="gift-note">Это кодовое слово. Отправь его боту <b>«Чудо зима»</b> (@dushevnaya_zima_bot) в Telegram — и он пришлёт твой подарок.</p>
-      <button id="toTree">Вернуться к ёлке</button>
+      <p class="gift-note">Это кодовое слово. Отправь его боту <a id="giftBotLink" href="https://t.me/dushevnaya_zima_bot" target="_blank" rel="noopener"><b>«Чудо зима»</b></a> (@dushevnaya_zima_bot) в Telegram — и он пришлёт твой подарок.</p>
+      <a class="bot-link" id="botLink" href="https://t.me/dushevnaya_zima_bot" target="_blank" rel="noopener">Открыть бота в Telegram</a>
+      <div style="margin-top:2px"><button id="toTree">Вернуться к ёлке</button></div>
     </div>
   </div>
 </div>
@@ -937,6 +953,11 @@ function showGift(toy){
   hintBtn.hidden = true;
   feed.textContent = '';
   giftCode.textContent = 'ПОДАРОК ' + toy.id;
+  const botUrl = 'https://t.me/dushevnaya_zima_bot?start=' + toy.id;
+  const botLink = document.getElementById('botLink');
+  const giftBotLink = document.getElementById('giftBotLink');
+  if(botLink) botLink.href = botUrl;
+  if(giftBotLink) giftBotLink.href = botUrl;
   giftBox.hidden = false;
   modal.hidden = false;
 }
