@@ -935,6 +935,9 @@ const openedCount = document.getElementById('openedCount');
 
 function updateCounter(){ openedCount.textContent = state.opened.size; }
 
+function metrikaGoal(name, params){
+  try{ if(typeof ym === 'function' && !DEMO_ALL) ym(115446128, 'reachGoal', name, params || {}); }catch(e){}
+}
 function openToy(toy){
   if(state.modalOpen) return;
   if(elkaNotStarted()){
@@ -952,6 +955,7 @@ function openToy(toy){
       return;
     }
   }
+  metrikaGoal('toy_open', {id: toy.id});
   state.current = toy;
   state.attempts = 0;
   state.modalOpen = true;
@@ -993,6 +997,9 @@ function closeModalFn(){
 closeModal.addEventListener('click', closeModalFn);
 modal.addEventListener('click', e => { if(e.target === modal) closeModalFn(); });
 toTree.addEventListener('click', closeModalFn);
+giftCode.addEventListener('click', () => { if(state.current) metrikaGoal('prediction_click', {id: state.current.id}); });
+const _charityEl = document.getElementById('charityLink');
+if(_charityEl) _charityEl.addEventListener('click', () => metrikaGoal('charity_click'));
 window.addEventListener('keydown', e => { if(e.key === 'Escape' && state.modalOpen) closeModalFn(); });
 
 const norm = s => String(s).toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]/gi, '');
@@ -1018,6 +1025,7 @@ function tryAnswer(){
     if(el) el.el.classList.add('opened');
     feed.className = 'feed ok';
     feed.textContent = 'Верно! ✨';
+    metrikaGoal('riddle_solved', {id: toy.id});
     setTimeout(() => showGift(toy), 350);
     return;
   }
@@ -1038,6 +1046,7 @@ checkBtn.addEventListener('click', tryAnswer);
 answerInput.addEventListener('keydown', e => { if(e.key === 'Enter') tryAnswer(); });
 hintBtn.addEventListener('click', () => {
   if(!state.current) return;
+  metrikaGoal('hint_click', {id: state.current.id});
   feed.className = 'feed hint';
   feed.textContent = 'Подсказка: ' + state.current.hint;
 });

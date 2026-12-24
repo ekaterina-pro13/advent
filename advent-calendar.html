@@ -784,6 +784,10 @@ ym(115446128, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     updateProgress();
   }
 
+  function metrikaGoal(name, params){
+    try{ if(typeof ym === "function") ym(115446128, "reachGoal", name, params || {}); }catch(e){}
+  }
+
   function openDoor(el){
     var day = parseInt(el.dataset.day, 10);
     if((!canOpen(day) && !isOpen(day)) && !previewMode){
@@ -804,6 +808,7 @@ ym(115446128, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
       save();
       updateProgress();
     }
+    metrikaGoal("door_open", {day: day});
     launchConfetti();
     showCard(day);
   }
@@ -1039,6 +1044,7 @@ ym(115446128, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
   copyPromo.addEventListener("click", function(){
     var code = promoCode.textContent;
     if(!code) return;
+    metrikaGoal("promo_copy", {day: overlay.dataset.day});
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(code).then(function(){
 showNotice("Бонус " + code + " скопирован!");
@@ -1076,11 +1082,13 @@ showNotice("Бонус " + code + " скопирован!");
   claimGift.addEventListener("click", function(){
     launchConfetti();
     var d = parseInt(overlay.dataset.day,10) || 1;
+    metrikaGoal("gift_click", {day: d});
     showNotice("Откроется бот — он проверит подписку на канал и пришлёт подарок дня " + d + " 🎁");
   });
   if(bonusGift) bonusGift.addEventListener("click", function(){
     launchConfetti();
     var d = parseInt(overlay.dataset.day,10) || 1;
+    metrikaGoal("bonus_click", {day: d});
     showNotice("Откроется бот, чтобы отправить заявку на бонус дня " + d + " 🎁");
   });
 
@@ -1254,6 +1262,7 @@ showNotice("Бонус " + code + " скопирован!");
   var inviteLink = document.querySelector(".elka-invite a");
   if(inviteLink){
     inviteLink.addEventListener("click", function(){
+      metrikaGoal("go_elka");
       try{ music.pause(); }catch(e){}
       setMusicUi(false);
     });
