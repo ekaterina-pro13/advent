@@ -251,6 +251,7 @@
     text-align:center;text-decoration:none;box-sizing:border-box;white-space:normal;
     line-height:1.3}
   .bonus-link{background:#fff7f0;border-color:var(--gold-deep);color:#7c2430}
+  .charity-btn{background:#fff3d6;border-color:#c99a3a;color:#7a4a00}
   .card-foot{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
   .hint-swipe{margin-top:12px;font-size:13px;color:#8a8a96;text-align:center}
 
@@ -501,6 +502,7 @@ ym(115446128, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
       </div>
       <a class="btn gold claim-btn" id="claimGift" href="#" hidden rel="noopener">Забрать подарок</a>
       <a class="btn claim-btn bonus-link" id="bonusGift" href="#" hidden rel="noopener">🎁 Хочу бонус к услуге</a>
+      <a class="btn claim-btn charity-btn" id="charityLink" href="https://t.tb.ru/pm_short/6WAqHo0uODu" target="_blank" rel="noopener">💛 Принять участие в благотворительности</a>
     </div>
     <div class="card-foot">
       <button class="btn" id="prevBtn">← Предыдущий день</button>
@@ -1079,6 +1081,8 @@ showNotice("Бонус " + code + " скопирован!");
   infoToggle.addEventListener("click", function(){
     infoNote.classList.toggle("open");
   });
+  var charityLink = document.getElementById("charityLink");
+  if(charityLink) charityLink.addEventListener("click", function(){ metrikaGoal("charity_click"); });
   claimGift.addEventListener("click", function(){
     launchConfetti();
     var d = parseInt(overlay.dataset.day,10) || 1;
